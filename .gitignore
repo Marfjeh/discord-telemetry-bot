@@ -3,3 +3,4 @@
 *.exe
 /discord-telemetry-bot
 /bin/
+/.task/

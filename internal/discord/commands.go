@@ -10,7 +10,7 @@ import (
 )
 
 const defaultStatsLimit = 10
-const maxStatsLimit = 25
+const maxStatsLimit = 100
 
 var Commands = []*discordgo.ApplicationCommand{
 	{
@@ -20,7 +20,7 @@ var Commands = []*discordgo.ApplicationCommand{
 			{
 				Type:        discordgo.ApplicationCommandOptionInteger,
 				Name:        "limit",
-				Description: "How many emoji to show (default 10, max 25)",
+				Description: "How many emoji to show (default 10, max 100)",
 				Required:    false,
 				MinValue:    intPtr(1),
 				MaxValue:    maxStatsLimit,
