@@ -1,0 +1,75 @@
+version: "3"
+
+vars:
+  BINARY: discord-telemetry-bot
+  BIN_DIR: bin
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  build:
+    desc: Build the bot binary into ./bin
+    sources:
+      - "**/*.go"
+      - go.mod
+      - go.sum
+    generates:
+      - "{{.BIN_DIR}}/{{.BINARY}}{{exeExt}}"
+    cmds:
+      - go build -o {{.BIN_DIR}}/{{.BINARY}}{{exeExt}} ./cmd/bot
+
+  run:
+    desc: Run the bot locally (reads .env via godotenv)
+    cmds:
+      - go run ./cmd/bot
+
+  tidy:
+    desc: Tidy go.mod/go.sum
+    cmds:
+      - go mod tidy
+
+  fmt:
+    desc: Format all Go source files
+    cmds:
+      - go fmt ./...
+
+  vet:
+    desc: Vet the codebase
+    cmds:
+      - go vet ./...
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test ./...
+
+  clean:
+    desc: Remove build artifacts and the local sqlite database
+    cmds:
+      - cmd: rm -rf {{.BIN_DIR}}
+        platforms: [linux, darwin]
+      - cmd: powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue {{.BIN_DIR}}"
+        platforms: [windows]
+
+  docker:build:
+    desc: Build the Docker image
+    cmds:
+      - docker compose build
+
+  docker:up:
+    desc: Start the bot via docker compose (detached)
+    cmds:
+      - docker compose up -d --build
+
+  docker:down:
+    desc: Stop the bot and remove containers
+    cmds:
+      - docker compose down
+
+  docker:logs:
+    desc: Follow the bot container logs
+    cmds:
+      - docker compose logs -f

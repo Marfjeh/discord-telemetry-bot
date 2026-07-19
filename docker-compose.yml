@@ -1,0 +1,13 @@
+services:
+  discord-telemetry-bot:
+    build: .
+    restart: unless-stopped
+    environment:
+      DISCORD_BOT_TOKEN: ${DISCORD_BOT_TOKEN}
+      DISCORD_GUILD_ID: ${DISCORD_GUILD_ID:-}
+      DB_PATH: /data/emoji_usage.db
+    volumes:
+      - bot-data:/data
+
+volumes:
+  bot-data:
